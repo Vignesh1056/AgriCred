@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-const EstimateCropYieldAndPricingInputSchema = z.object({
+export const EstimateCropYieldAndPricingInputSchema = z.object({
   cropType: z.string().describe('The type of crop (e.g., wheat, rice, corn).'),
   quantity: z.number().describe('The quantity of the crop in appropriate units (e.g., tons, bushels).'),
   quality: z.string().describe('A description of the crop quality (e.g., excellent, good, average).'),
