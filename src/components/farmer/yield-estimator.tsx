@@ -1,16 +1,13 @@
 "use client";
 
 import { useFormState } from "react-dom";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { EstimateCropYieldAndPricingInput, EstimateCropYieldAndPricingInputSchema } from "@/ai/types";
+import { useEffect, useRef, useState } from "react";
 import { createEstimate } from "@/actions/estimate-yield";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { DollarSign, BarChart, Lightbulb, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -23,20 +20,25 @@ const initialState = {
 
 export function YieldEstimator() {
   const [state, formAction] = useFormState(createEstimate, initialState);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
-  const form = useForm<EstimateCropYieldAndPricingInput>({
-    resolver: zodResolver(EstimateCropYieldAndPricingInputSchema),
-    defaultValues: {
-      cropType: "",
-      quantity: 0,
-      quality: "",
-      location: "",
-      historicalYield: undefined,
-      marketPrice: undefined,
-    },
-  });
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setIsSubmitting(true);
+    const formData = new FormData(event.currentTarget);
+    formAction(formData);
+  };
   
-  const { formState: { isSubmitting } } = form;
+  useEffect(() => {
+    if (state.message) {
+      setIsSubmitting(false);
+      if (state.message === "success") {
+        formRef.current?.reset();
+      }
+    }
+  }, [state]);
+
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
@@ -47,87 +49,32 @@ export function YieldEstimator() {
             Provide information about your crop for estimation.
           </CardDescription>
         </CardHeader>
-        <Form {...form}>
-          <form action={formAction}>
+          <form ref={formRef} action={formAction} onSubmit={handleSubmit}>
             <CardContent className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="cropType"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Crop Type</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Wheat, Rice, Corn" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="quantity"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Quantity (in tons)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 50" {...field} onChange={e => field.onChange(parseFloat(e.target.value))}/>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="quality"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Quality Description</FormLabel>
-                      <FormControl>
-                        <Textarea placeholder="e.g., Excellent, good moisture, no pests" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Location</FormLabel>
-                      <FormControl>
-                        <Input placeholder="e.g., Punjab, India" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="historicalYield"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Historical Yield (tons/hectare, optional)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 4.5" {...field} onChange={e => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                 <FormField
-                  control={form.control}
-                  name="marketPrice"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Current Market Price ($/ton, optional)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="e.g., 250" {...field} onChange={e => field.onChange(e.target.value ? parseFloat(e.target.value) : undefined)} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                <div className="space-y-2">
+                  <Label htmlFor="cropType">Crop Type</Label>
+                  <Input id="cropType" name="cropType" placeholder="e.g., Wheat, Rice, Corn" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="quantity">Quantity (in tons)</Label>
+                  <Input id="quantity" name="quantity" type="number" placeholder="e.g., 50" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="quality">Quality Description</Label>
+                  <Textarea id="quality" name="quality" placeholder="e.g., Excellent, good moisture, no pests" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="location">Location</Label>
+                  <Input id="location" name="location" placeholder="e.g., Punjab, India" required />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="historicalYield">Historical Yield (tons/hectare, optional)</Label>
+                  <Input id="historicalYield" name="historicalYield" type="number" placeholder="e.g., 4.5" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="marketPrice">Current Market Price ($/ton, optional)</Label>
+                  <Input id="marketPrice" name="marketPrice" type="number" placeholder="e.g., 250" />
+                </div>
             </CardContent>
             <CardFooter>
               <Button type="submit" className="w-full font-bold" disabled={isSubmitting}>
@@ -135,7 +82,6 @@ export function YieldEstimator() {
               </Button>
             </CardFooter>
           </form>
-        </Form>
       </Card>
 
       <Card className="bg-primary/5">
