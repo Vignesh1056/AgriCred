@@ -1,3 +1,53 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Lush green farm field under a blue sky",
+      "imageUrl": "https://picsum.photos/seed/101/1920/1080",
+      "imageHint": "farm field"
+    },
+    {
+      "id": "product-wheat",
+      "description": "Golden wheat grains",
+      "imageUrl": "https://picsum.photos/seed/201/600/400",
+      "imageHint": "wheat grains"
+    },
+    {
+      "id": "product-tomatoes",
+      "description": "Fresh ripe tomatoes",
+      "imageUrl": "https://picsum.photos/seed/202/600/400",
+      "imageHint": "ripe tomatoes"
+    },
+    {
+      "id": "product-lettuce",
+      "description": "Crisp green lettuce head",
+      "imageUrl": "https://picsum.photos/seed/203/600/400",
+      "imageHint": "green lettuce"
+    },
+    {
+      "id": "product-carrots",
+      "description": "Bunch of fresh carrots",
+      "imageUrl": "https://picsum.photos/seed/204/600/400",
+      "imageHint": "fresh carrots"
+    },
+    {
+      "id": "farmer-1",
+      "description": "John Doe",
+      "imageUrl": "https://picsum.photos/seed/301/200/200",
+      "imageHint": "male farmer"
+    },
+    {
+      "id": "farmer-2",
+      "description": "Jane Smith",
+      "imageUrl": "https://picsum.photos/seed/302/200/200",
+      "imageHint": "female farmer"
+    },
+    {
+      "id": "farmer-3",
+      "description": "Samuel Green",
+      "imageUrl": "https://picsum.photos/seed/303/200/200",
+      "imageHint": "farmer portrait"
+    }
+  ]
 }
