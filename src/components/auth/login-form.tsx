@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Tabs,
   TabsContent,
@@ -14,6 +15,12 @@ import { ROLES } from "@/lib/constants";
 
 export function LoginForm() {
   const [role, setRole] = useState(ROLES.FARMER);
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent, dashboardPath: string) => {
+    e.preventDefault();
+    router.push(dashboardPath);
+  };
 
   return (
     <Tabs
@@ -29,7 +36,7 @@ export function LoginForm() {
       </TabsList>
       
       <TabsContent value={ROLES.FARMER}>
-        <form className="space-y-4 mt-4">
+        <form className="space-y-4 mt-4" onSubmit={(e) => handleLogin(e, '/farmer/dashboard')}>
           <div className="space-y-2">
             <Label htmlFor="phone">Phone Number</Label>
             <div className="flex gap-2">
@@ -46,7 +53,7 @@ export function LoginForm() {
       </TabsContent>
       
       <TabsContent value={ROLES.FPO}>
-        <form className="space-y-4 mt-4">
+        <form className="space-y-4 mt-4" onSubmit={(e) => handleLogin(e, '/fpo/dashboard')}>
           <div className="space-y-2">
             <Label htmlFor="fpo-email">Email</Label>
             <Input id="fpo-email" type="email" placeholder="fpo@example.com" required />
@@ -60,7 +67,7 @@ export function LoginForm() {
       </TabsContent>
       
       <TabsContent value={ROLES.GOVERNMENT}>
-        <form className="space-y-4 mt-4">
+        <form className="space-y-4 mt-4" onSubmit={(e) => handleLogin(e, '/gov/dashboard')}>
           <div className="space-y-2">
             <Label htmlFor="gov-email">Email</Label>
             <Input id="gov-email" type="email" placeholder="gov@example.gov" required />
@@ -78,7 +85,7 @@ export function LoginForm() {
       </TabsContent>
 
       <TabsContent value={ROLES.CONSUMER}>
-        <form className="space-y-4 mt-4">
+        <form className="space-y-4 mt-4" onSubmit={(e) => handleLogin(e, '/consumer/dashboard')}>
           <div className="space-y-2">
             <Label htmlFor="consumer-email">Email</Label>
             <Input id="consumer-email" type="email" placeholder="you@example.com" required />
