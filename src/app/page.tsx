@@ -10,6 +10,7 @@ import {
   Carrot,
   Apple,
   Vegan,
+  QrCode,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,9 +52,6 @@ const categories = [
   { name: "Organic", icon: Vegan },
 ];
 
-const featuredFarmers = PlaceHolderImages.filter((img) =>
-  img.id.startsWith("farmer")
-).slice(0, 3);
 const featuredProducts = PlaceHolderImages.filter((img) =>
   img.id.startsWith("product")
 ).slice(0, 4);
@@ -85,8 +83,8 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4 justify-center">
             <Button asChild size="lg" className="font-bold">
-              <Link href="/marketplace">
-                Explore Marketplace <ArrowRight className="ml-2" />
+              <Link href="/scan">
+                Scan QR <QrCode className="ml-2" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary" className="font-bold">
@@ -136,101 +134,6 @@ export default function Home() {
         </div>
       </section>
       
-      {/* Featured Products Carousel */}
-      <section className="py-16 md:py-24 bg-card">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-headline font-bold text-center mb-12">
-            Trending Products
-          </h2>
-          <Carousel
-            opts={{
-              align: "start",
-              loop: true,
-            }}
-            className="w-full"
-          >
-            <CarouselContent>
-              {featuredProducts.map((product, index) => (
-                <CarouselItem
-                  key={index}
-                  className="md:basis-1/2 lg:basis-1/3"
-                >
-                  <div className="p-1">
-                    <Card className="overflow-hidden group">
-                      <div className="relative h-60 w-full">
-                        <Image
-                          src={product.imageUrl}
-                          alt={product.description}
-                          data-ai-hint={product.imageHint}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                      </div>
-                      <CardContent className="p-4">
-                        <h3 className="font-bold text-lg">
-                          Fresh Organic {product.description}
-                        </h3>
-                        <p className="text-sm text-muted-foreground">
-                          From Sunnyvale Farms
-                        </p>
-                        <div className="flex justify-between items-center mt-4">
-                          <Badge variant="secondary">Verified</Badge>
-                          <Button variant="ghost" asChild>
-                            <Link href="/product/1">
-                              View Details <ArrowRight className="ml-2 h-4 w-4" />
-                            </Link>
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
-          </Carousel>
-        </div>
-      </section>
-
-      {/* Featured Farmers */}
-      <section className="py-16 md:py-24">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-headline font-bold text-center mb-12">
-            Meet Our Farmers
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {featuredFarmers.map((farmer, index) => (
-              <Card key={index} className="text-center">
-                <CardHeader>
-                  <div className="relative h-24 w-24 mx-auto rounded-full overflow-hidden border-4 border-primary/20">
-                    <Image
-                      src={farmer.imageUrl}
-                      alt={farmer.description}
-                      data-ai-hint={farmer.imageHint}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <CardTitle className="pt-4 font-headline text-2xl">
-                    {farmer.description}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">
-                    Specializing in organic vegetables and grains. 5+ years on
-                    AgriChain.
-                  </p>
-                  <Button variant="outline" className="mt-4" asChild>
-                    <Link href="/farmer/1">View Profile</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Final CTA */}
       <section className="bg-primary/10">
         <div className="container mx-auto px-4 py-16 text-center">
