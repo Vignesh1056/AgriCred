@@ -35,7 +35,7 @@ export function Footer() {
               <p className="font-semibold font-headline">Platform</p>
               <ul className="mt-4 space-y-2 text-sm">
                 {footerLinks.platform.map((link) => (
-                  <li key={link.href}>
+                  <li key={`${link.href}-${link.label}`}>
                     <Link
                       href={link.href}
                       className="text-muted-foreground transition hover:text-foreground"
