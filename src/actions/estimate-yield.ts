@@ -1,13 +1,11 @@
 "use server";
 
-import {
-  estimateCropYieldAndPricing,
-  EstimateCropYieldAndPricingInputSchema,
-} from "@/ai/flows/farmer-crop-yield-estimation";
+import { estimateCropYieldAndPricing } from "@/ai/flows/farmer-crop-yield-estimation";
+import { EstimateCropYieldAndPricingInputSchema, type EstimateCropYieldAndPricingOutput } from "@/ai/types";
 
 type FormState = {
   message: string;
-  data: Awaited<ReturnType<typeof estimateCropYieldAndPricing>> | null;
+  data: EstimateCropYieldAndPricingOutput | null;
   error: string | null;
 };
 

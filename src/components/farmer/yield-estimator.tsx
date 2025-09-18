@@ -3,7 +3,7 @@
 import { useFormState } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { EstimateCropYieldAndPricingInput, EstimateCropYieldAndPricingInputSchema } from "@/ai/flows/farmer-crop-yield-estimation";
+import { EstimateCropYieldAndPricingInput, EstimateCropYieldAndPricingInputSchema } from "@/ai/types";
 import { createEstimate } from "@/actions/estimate-yield";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
